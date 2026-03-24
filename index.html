@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendPilot AI | Market Intelligence SaaS</title>
+  <meta name="description" content="TrendPilot AI helps growth teams track trends, detect momentum, and act before competitors." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Archivo:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <main>
+    <section id="marketing-view">
+      <header class="nav">
+        <div class="logo-wrap">
+          <span class="logo-dot"></span>
+          <span class="logo-text">TrendPilot AI</span>
+        </div>
+        <nav class="nav-actions">
+          <button class="btn ghost" id="nav-login-btn">Sign In</button>
+          <button class="btn primary" id="nav-start-btn">Start Free</button>
+        </nav>
+      </header>
+
+      <section class="hero reveal">
+        <div class="hero-copy">
+          <p class="pill">TREND INTELLIGENCE PLATFORM</p>
+          <h1>Build campaigns on signals, not guesses.</h1>
+          <p class="hero-sub">
+            Track keywords across markets, detect momentum instantly, and deploy content when intent peaks.
+            Designed for founders, growth teams, and performance marketers.
+          </p>
+          <div class="hero-actions">
+            <button class="btn primary" id="hero-start-btn">Launch Free Workspace</button>
+            <button class="btn ghost" id="hero-demo-btn">View Live Features</button>
+          </div>
+          <div class="trust-row">
+            <span>Realtime Score Engine</span>
+            <span>Plan-Based Limits</span>
+            <span>AI Narrative Insights</span>
+          </div>
+        </div>
+
+        <div class="hero-metrics reveal delay-1">
+          <article class="metric-card accent">
+            <h3>2.8x Faster</h3>
+            <p>Trend-response speed after adopting AI insights.</p>
+          </article>
+          <article class="metric-card">
+            <h3>68%</h3>
+            <p>Average improvement in high-intent campaign timing.</p>
+          </article>
+          <article class="metric-card">
+            <h3>24/7</h3>
+            <p>Continuous signal scoring for each market tracker.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="features reveal delay-1">
+        <article>
+          <h3>Trend Radar</h3>
+          <p>Build custom trackers per keyword, region, and platform.</p>
+        </article>
+        <article>
+          <h3>AI Narratives</h3>
+          <p>Understand whether a signal is accelerating, stable, or fading.</p>
+        </article>
+        <article>
+          <h3>Scale by Plan</h3>
+          <p>Start free, then unlock larger tracker capacity instantly.</p>
+        </article>
+      </section>
+
+      <section class="pricing reveal delay-2" id="pricing-preview">
+        <h2>Simple pricing for every growth stage</h2>
+        <div class="pricing-grid" id="marketing-pricing"></div>
+      </section>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <header class="app-topbar">
+        <div>
+          <p class="app-title">TrendPilot Workspace</p>
+          <p class="app-sub" id="welcome-text"></p>
+        </div>
+        <div class="topbar-actions">
+          <span class="plan-pill" id="current-plan-pill">Free</span>
+          <button class="btn ghost" id="logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <section class="tabs" id="tabs">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="trackers">Trackers</button>
+        <button class="tab" data-tab="insights">AI Insights</button>
+        <button class="tab" data-tab="billing">Billing</button>
+      </section>
+
+      <section class="tab-content" id="overview-tab">
+        <div class="card-grid metrics" id="overview-metrics"></div>
+      </section>
+
+      <section class="tab-content hidden" id="trackers-tab">
+        <article class="panel">
+          <h2>Create Tracker</h2>
+          <form id="tracker-form" class="tracker-form">
+            <input type="text" name="keyword" placeholder="Keyword (e.g. AI video ads)" required />
+            <select name="platform" required>
+              <option value="">Platform</option>
+              <option>Google</option>
+              <option>TikTok</option>
+              <option>Instagram</option>
+              <option>LinkedIn</option>
+              <option>YouTube</option>
+            </select>
+            <input type="text" name="region" placeholder="Region (e.g. US, EU, APAC)" required />
+            <select name="sentimentTarget" required>
+              <option value="">Sentiment Target</option>
+              <option>Positive</option>
+              <option>Neutral</option>
+              <option>Mixed</option>
+            </select>
+            <button class="btn primary" type="submit">Add Tracker</button>
+          </form>
+          <p class="hint" id="tracker-limit-note"></p>
+        </article>
+
+        <article class="panel">
+          <h2>Active Trackers</h2>
+          <div id="trackers-list" class="data-list"></div>
+        </article>
+      </section>
+
+      <section class="tab-content hidden" id="insights-tab">
+        <article class="panel">
+          <h2>AI Insight Feed</h2>
+          <p class="hint">Generated from current tracker configuration and momentum scoring.</p>
+          <div id="insights-list" class="insights-list"></div>
+        </article>
+      </section>
+
+      <section class="tab-content hidden" id="billing-tab">
+        <article class="panel">
+          <h2>Subscription</h2>
+          <p class="hint">Upgrade your workspace capacity instantly.</p>
+          <div id="billing-plans" class="pricing-grid"></div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="auth-modal">
+    <div class="modal-card">
+      <button class="close-btn" id="close-auth-modal" aria-label="Close">×</button>
+      <h2 id="auth-title">Welcome Back</h2>
+      <form id="auth-form">
+        <input type="text" name="name" id="auth-name" placeholder="Full name" class="hidden" />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="password" name="password" placeholder="Password (min 8 chars)" required minlength="8" />
+        <button class="btn primary" type="submit" id="auth-submit-btn">Sign In</button>
+      </form>
+      <p class="switch-auth" id="switch-auth-mode"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</body>
+</html>
